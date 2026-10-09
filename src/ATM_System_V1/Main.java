@@ -41,7 +41,8 @@ public class Main{
             System.out.println("     3. -- Withdraw Money --");
             System.out.println("     4. -- Display In KHR (៛) --");
             System.out.println("     5. -- Display In USD ($) --");
-            System.out.println("     6. -- EXIT the system --");
+            System.out.println("     6. -- Print Receipt --");
+            System.out.println("     7. -- EXIT the system --");
             System.out.print(">> ");
             int option = scanner.nextInt();
             // use to break the loop
@@ -84,17 +85,20 @@ public class Main{
                     operation.switchToUSD();
                    break;
 
-                // Case 5 : EXIT the System
+                // Case 6 : Print receipt of the last transaction
                 case 6:
-                   EXIT = true;
-                   System.out.println(Styling.GREEN + "\nExiting the System ...." + Styling.RESET);
-                   System.out.println(Styling.GREEN+ "Thanks for using our ATM Services 🙏🙏🙏" + Styling.RESET);
-                   break;
+                    operation.printReceipt(userIndex);
+                    break;
 
-                // Alert the user that they selected invalid case.
+                // Case 7 : EXIT the System
+                case 7:
+                    EXIT = true;
+                    System.out.println(Styling.GREEN + "\nExiting the System ...." + Styling.RESET);
+                    System.out.println(Styling.GREEN+ "Thanks for using our ATM Services 🙏🙏🙏" + Styling.RESET);
+                    break;
+
                 default:
-                   System.out.println(Styling.YELLOW + Styling.BOLD + "\nInvalid Option. Please Select Between 1 to 6\n\n\n" + Styling.RESET);
-                   break;
+                    System.out.println(Styling.YELLOW + Styling.BOLD + "\nInvalid Option. Please Select Between 1 to 7\n\n\n" + Styling.RESET);
             }
 
 
