@@ -1,0 +1,94 @@
+# =========================
+# macOS
+# =========================
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+.Spotlight-V100
+.Trashes
+
+# =========================
+# Java
+# =========================
+*.class
+*.log
+*.ctxt
+.mtj.tmp/
+
+# Package Files (jar, war, ear, etc.)
+*.jar
+*.war
+*.ear
+*.nar
+*.zip
+*.tar.gz
+*.rar
+
+# Virtual machine crash logs
+hs_err_pid*
+
+# =========================
+# Maven
+# =========================
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+# Uncomment the line below if you want to ignore the Maven wrapper jar
+# .mvn/wrapper/maven-wrapper.jar
+
+# =========================
+# Gradle
+# =========================
+.gradle/
+build/
+gradle-app.setting
+.gradletasknamecache
+# Uncomment the line below if you want to ignore the Gradle wrapper jar
+# !gradle-wrapper.jar
+
+# =========================
+# IntelliJ IDEA
+# =========================
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+atlassian-ide-plugin.xml
+
+# =========================
+# Eclipse
+# =========================
+.metadata/
+.settings/
+.classpath
+.project
+.buildpath
+*.tmp
+*.bak
+*.swp
+*~.nib
+local.properties
+.loadpath
+.factorypath
+
+# =========================
+# Visual Studio Code
+# =========================
+.vscode/
+.code-workspace
+
+
+# My testing
+test/
+Test/
+test.*
+
