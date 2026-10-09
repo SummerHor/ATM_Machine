@@ -2,7 +2,7 @@ import java.util.Scanner;
 //import java.security.MessageDigest;
 public class Main{
 
-    public static void main(String[] args){
+    public static void main(String[] args) throws Exception{
 
         // ATM Operation Object and Methods
         ATMoperation operation = new ATMoperation();

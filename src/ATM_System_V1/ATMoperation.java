@@ -10,7 +10,7 @@ public class ATMoperation{
     private static char currencySymbol = '៛';
     private static int transactionCount=0;
     private static String lastType="";
-    private static double lastPrevious=0;
+    private static double lastPreviousBalance=0;
     private static double lastAmount=0;
     private static double lastBalance=0;
     private static char lastSymbol=' ';
@@ -92,7 +92,7 @@ public class ATMoperation{
     private void saveLastTransaction(String type, double amount, double previousBalance){
         transactionCount++;
         lastType=type;
-        lastPrevious=previousBalance;
+        lastPreviousBalance=previousBalance;
         lastAmount=amount;
         lastBalance=balance;
         lastSymbol=currencySymbol;
@@ -102,6 +102,7 @@ public class ATMoperation{
 
     //print receipt for recent transaction
     public void printReceipt(int userIndex){
+        String accName = User.userNameArr[userIndex];
         String accID=User.userIDArr[userIndex];
         String maskedAccount="****" + accID.substring(accID.length()-4);
 
@@ -121,13 +122,13 @@ public class ATMoperation{
         System.out.println("========================================");
         System.out.println("            ATM BANK RECEIPT");
         System.out.println("========================================");
-        System.out.println("Account Name   : " + accID);
+        System.out.println("Account Name   : " + accName);
         System.out.println("Account Number : " + maskedAccount);
         System.out.println("----------------------------------------");
         System.out.println("Transaction    : " + lastType);
         System.out.println("Currency       : " + currencyName);
         System.out.println("----------------------------------------");
-        System.out.printf("Previous       : %c%,.2f\n", lastSymbol, lastPrevious);
+        System.out.printf("Previous       : %c%,.2f\n", lastSymbol, lastPreviousBalance);
         System.out.printf("Amount         : %c%,.2f\n", lastSymbol, lastAmount);
         System.out.printf("New Balance    : %c%,.2f\n", lastSymbol, lastBalance);
         System.out.println("----------------------------------------");
