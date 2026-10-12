@@ -28,7 +28,7 @@ public class ATMoperation{
 
 
     public void showBalance(){
-        System.out.println(Styling.GREEN + Styling.BOLD + "\n\nCurrent Balance: " + currencySymbol + balance + "\n\n" + Styling.RESET);
+        System.out.printf(Styling.GREEN + Styling.BOLD + "\n\nCurrent Balance: %c%,.2f\n\n"  + Styling.RESET,  currencySymbol, balance);
     }
     
     public void deposit(double amount){
@@ -38,7 +38,7 @@ public class ATMoperation{
 
 
         // Just Remind the Balance to the user
-        System.out.println(Styling.GREEN + Styling.BOLD + "\n\nDeposit Successfully\nCurrent Balance: " + currencySymbol + balance + "\n\n" + Styling.RESET);
+        System.out.printf(Styling.GREEN + Styling.BOLD + "\n\nDeposit Successfully\nCurrent Balance: %c%,.2f\n\n" + Styling.RESET, currencySymbol, balance);
     }
     public void withdraw(double amount){
         if (amount <= balance){
@@ -46,11 +46,11 @@ public class ATMoperation{
             balance -= amount;
             saveLastTransaction("WITHDRAW", amount, previous);
              // Just Remind the Balance to the user
-            System.out.println(Styling.GREEN + Styling.BOLD + "\n\nWithdraw Successfully\nCurrent Balance: " + currencySymbol + balance + "\n\n" + Styling.RESET);
+            System.out.printf(Styling.GREEN + Styling.BOLD + "\n\nWithdraw Successfully\nCurrent Balance:  %c%,.2f\n\n" + Styling.RESET, currencySymbol, balance);
         }
         else{
             System.out.println(Styling.RED +Styling.BOLD + "Warning: Cannot Withdraw" + Styling.RESET);
-            System.out.printf(Styling.RED +Styling.BOLD +"%.3f is exceed your balance : %.3f\n\n\n" + Styling.RESET, amount, balance);
+            System.out.printf(Styling.RED +Styling.BOLD +"%c%,.2f is exceed your balance : %c%,.2f\n\n\n" + Styling.RESET, currencySymbol, amount, currencySymbol, balance);
         }
     }
 
@@ -65,9 +65,9 @@ public class ATMoperation{
             currencySymbol = '៛';
 
             // Just Tell user that it Successfully switch to KHR
-            System.out.printf(Styling.GREEN +Styling.BOLD +"Successfully Switch to KHR \n\n\n" + Styling.RESET);
+            System.out.printf(Styling.GREEN +Styling.BOLD +"\n\nSuccessfully Switch to KHR \n\n\n" + Styling.RESET);
         }else{
-            System.out.println("Still In KHR Mode");
+            System.out.println(Styling.YELLOW + "\n\nStill In KHR Mode\n\n" + Styling.RESET);
         }
     }
     public void switchToUSD(){
@@ -81,10 +81,10 @@ public class ATMoperation{
             currencySymbol = '$';
 
             // Just Tell user that it Successfully switch to KHR
-            System.out.printf(Styling.GREEN +Styling.BOLD +"Successfully Switch to USD \n\n\n" + Styling.RESET);
+            System.out.printf(Styling.GREEN +Styling.BOLD +"\n\nSuccessfully Switch to USD \n\n\n" + Styling.RESET);
 
         } else{
-            System.out.println("Still In USD Mode");
+            System.out.println(Styling.YELLOW + "\n\nStill In USD Mode\n\n" + Styling.RESET);
         }
     }
 
