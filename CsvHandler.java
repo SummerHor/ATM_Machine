@@ -15,7 +15,7 @@ import java.time.format.DateTimeFormatter;
 
 
 public class CsvHandler {
-
+    // load the data of a specific column in csv file into Array
     public static String[] readColumn(String filePath, String columnName) throws IOException {
         Path path = Paths.get(filePath);
         int targetIndex = -1;
@@ -218,7 +218,7 @@ public class CsvHandler {
         }
     }
 
-
+    // Generate Next transaction ID (Look through the csv file `transaction.csv`, then count the number of rows. The next transaction ID is number of rows + 1)
     public static String generateNextTransactionID(String filepath) throws IOException {
         Path path = Paths.get(filepath);
         int dataRows = 0;
@@ -239,7 +239,7 @@ public class CsvHandler {
     }
 
     
-
+    // Save (APPEND) the transaction into CSV file, `transaxtion.csv`
     public static void saveTransactionToCSV(
             String filepath,
             String transactionID,
@@ -299,7 +299,7 @@ public class CsvHandler {
     }
 
 
-
+    // get the a specfic user's transaction, qurey by its userID and store them in 2D array
     public static String[][] getTransactionsByUserID(String filepath, String userID) throws IOException {
         Path path = Paths.get(filepath);
         if (!Files.exists(path)) {
@@ -346,34 +346,5 @@ public class CsvHandler {
         return userTransactions;
     }
 
-
-
-    public static void main(String[] args) throws IOException{
-
-        String userSaltArr[] = readColumn("./db/user_info.csv", "userSalt");
-        // List<String> list = readColumn("./db/user_info.csv", "userSalt");
-        // System.out.println(list);
-        // System.out.println(list.size());
-        // for (String item : list){
-        //     System.out.println(item.length());
-        // }
-
-
-    //     String userSaltArr[] = {
-    //         "5w.lu=14hx[6!&<-yw8l",
-    //         ";ir2j0jj6c&z/pw(}=hb",
-    //         "#+_kl3f%t4tx0./h'vk?",
-    //         "%*x7dc0^_/5?wgp^n2el",
-    //         "a2er{j80%b[_>7:+@1|b",
-    //         "wk;iag]9^(+^''{ts9j/"
-    //
-    //     };
-    //
-        for (int i = 0; i < userSaltArr.length; i++){
-            System.out.println(userSaltArr[i]);
-
-            System.out.println(userSaltArr[i].length());
-        }
-    }
 
 }
