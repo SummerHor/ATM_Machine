@@ -12,10 +12,14 @@ public class Main{
         // Initialize Scanner Object
         Scanner scanner = new Scanner(System.in);
         
-        // userIndex is used to access any information of that user.
-        int userIndex = Authentication.login(User.userIDArr, User.userPasswordArr);
+        // Read userID and userPassword column in user_info.csv and store them into array
+        String userIDArr[] = CsvHandler.readColumn("./db/user_info.csv", "userID");
+        String userPasswordArr[] = CsvHandler.readColumn("./db/user_info.csv", "userPassword");
+
+        // userID is used to access any information of that user. (userID act as the primary key in user_info.csv and foreign key for other 2 files)
+        String userID = Authentication.login(userIDArr, userPasswordArr);
         
-        if (userIndex >= 0){
+        if (!userID.equals("")){
             successfulLogin = true;
 
         } else{
@@ -24,8 +28,11 @@ public class Main{
 
         if (successfulLogin){
 
-            // set the user balance to ATM operation
-            operation.setBalance(User.userBalanceArr[userIndex]);
+            // Read balance Entry from userBalance column in balance_info.csv and store them into array
+            double balance = CsvHandler.getDoubleEntry("./db/balance_info.csv", "userBalance", userID); 
+            // set the user balance and userID to ATM operation
+            operation.setBalance(balance);
+            operation.setUserID(userID);
             System.out.println(Styling.GREEN + "\nLogin Successfully\n" + Styling.RESET);
             System.out.println("------- Welcome To ATM System-------\n");
         } else{
@@ -41,8 +48,9 @@ public class Main{
             System.out.println("     3. -- Withdraw Money --");
             System.out.println("     4. -- Display In KHR (៛) --");
             System.out.println("     5. -- Display In USD ($) --");
-            System.out.println("     6. -- Print Receipt --");
-            System.out.println("     7. -- EXIT the system --");
+            System.out.println("     6. -- Print Last Transaction Receipt --");
+            System.out.println("     7. -- View Transaction History --");
+            System.out.println("     8. -- EXIT the system --");
             System.out.print(">> ");
             int option = scanner.nextInt();
             // use to break the loop
@@ -87,11 +95,15 @@ public class Main{
 
                 // Case 6 : Print receipt of the last transaction
                 case 6:
-                    operation.printReceipt(userIndex);
+                    operation.printReceipt(userID);
+                    break;
+                
+                case 7:
+                    operation.viewTransactionHistory(userID);
                     break;
 
-                // Case 7 : EXIT the System
-                case 7:
+                // Case 8 : EXIT the System
+                case 8:
                     EXIT = true;
                     System.out.println(Styling.GREEN + "\nExiting the System ...." + Styling.RESET);
                     System.out.println(Styling.GREEN+ "Thanks for using our ATM Services 🙏🙏🙏" + Styling.RESET);

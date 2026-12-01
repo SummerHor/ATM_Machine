@@ -8,7 +8,7 @@ public class creatingTestCase{
         //System.out.println(Authentication.generateSalt(20).length());
         }
             
-        // Generate Hash to store in User.java
+        // // Generate Hash to store in User.java
         for (int index = 0; index < 6; index ++){
             System.out.println(Authentication.hashingProcess(User.userPasswordArr[index], User.userSaltArr[index], "SHA-512"));
         }

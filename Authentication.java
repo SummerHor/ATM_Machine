@@ -36,7 +36,7 @@ public class Authentication{
     }
 
     // authentication/Login (Multiple Users)
-    public static int login(String userIDArr[], String userPasswordArr[]) throws Exception{
+    public static String login(String userIDArr[], String userPasswordArr[]) throws Exception{
         // Init the Scanner Object
         Scanner scanner = new Scanner(System.in);
 
@@ -51,12 +51,13 @@ public class Authentication{
 
             for (int index = 0; index < userIDArr.length; index ++){
                 if (inputID.equals(userIDArr[index])){
-
+                    // get User's Salt
+                    String userSalt = CsvHandler.getEntry("./db/user_info.csv", "userSalt", userIDArr[index]);
                     // inputPassword is going to our hashingProcess() (set algorithm = "SHA-512")
-                    String inputPasswordHash = hashingProcess(inputPassword, User.userSaltArr[index], "SHA-512");
+                    String inputPasswordHash = hashingProcess(inputPassword, userSalt, "SHA-512");
                     if (inputPasswordHash.equals(userPasswordArr[index])){
                         userIndex = index;
-                        return userIndex;
+                        return userIDArr[userIndex];
                     }
                 } 
             }
@@ -67,7 +68,7 @@ public class Authentication{
         }
 
         scanner.close();
-        return userIndex;
+        return "";
     }
 
     // Generate Random Integer for accessing the character in characters
@@ -77,11 +78,11 @@ public class Authentication{
     }
     // Gennerate a Random 20-character Salt for each user 
     public static String generateSalt(int length){
-        String characters = "!\"#$%&'()*+,-./:;<=>?@[\\]^_{|}~`0123456789"; // 42 characters
+        String characters = "!#$%&'()*+-./:;<=>?@[]^_{|}~0123456789abcdefghijklmnopqrstuvwxyz"; // 38 + 26 = 64 characters
         String salt = "";
         // loop "length" times
         for (int i = 1; i <= length; i++){
-            int randomIndex = generateInt(0, 41);
+            int randomIndex = generateInt(0, 63);
             salt += characters.charAt(randomIndex);
         }
 
