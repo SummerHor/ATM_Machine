@@ -11,9 +11,6 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 
-
-
-
 public class CsvHandler {
     // load the data of a specific column in csv file into Array
     public static String[] readColumn(String filePath, String columnName) throws IOException {
@@ -239,7 +236,7 @@ public class CsvHandler {
     }
 
     
-    // Save (APPEND) the transaction into CSV file, `transaxtion.csv`
+    // Save (APPEND) the transaction into CSV file, `transaction.csv`
     public static void saveTransactionToCSV(
             String filepath,
             String transactionID,

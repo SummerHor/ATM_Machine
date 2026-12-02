@@ -41,6 +41,11 @@ public class ATMoperation {
     
     public void deposit(double amount) throws IOException{
 
+        if (!(amount > 0)){
+            System.out.println(Styling.YELLOW + "\nInvalid amount. The amount must be greater than 0.\n" + Styling.RESET);
+            return;
+        }
+
         double previous=toDisplayCurrency(balance);
         double amountInKHR = toBaseKHR(amount);
         balance += amountInKHR;
@@ -48,13 +53,15 @@ public class ATMoperation {
         CsvHandler.saveBalanceToCSV("./db/balance_info.csv", "userBalance", userID, balance);
 
         saveLastTransaction(userID, "DEPOSIT", amount, previous);
-        
-
-
         // Just Remind the Balance to the user
         System.out.printf(Styling.GREEN + Styling.BOLD + "\n\nDeposit Successfully\nCurrent Balance: %s%,.2f\n\n" + Styling.RESET, currencySymbol, toDisplayCurrency(balance));
     }
     public void withdraw(double amount)  throws IOException{
+
+        if (!(amount > 0)){
+            System.out.println(Styling.YELLOW + "\nInvalid amount. The amount must be greater than 0.\n" + Styling.RESET);
+            return;
+        }
 
         double amountInKHR = toBaseKHR(amount);
 

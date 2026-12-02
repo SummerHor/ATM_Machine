@@ -52,7 +52,8 @@ public class Main{
             System.out.println("     7. -- View Transaction History --");
             System.out.println("     8. -- EXIT the system --");
             System.out.print(">> ");
-            int option = scanner.nextInt();
+            //int option = scanner.nextInt();
+            int option = readMenuOption(scanner);
             // use to break the loop
             if (EXIT){
                 break;
@@ -67,21 +68,34 @@ public class Main{
 
                 // Case 2: Deposit
                 case 2:
-                   System.out.println("Enter the Amount of Money to Deposit");
-                   System.out.print(">> ");
-                   double amountToDeposit = scanner.nextDouble();
-                   operation.deposit(amountToDeposit);
-
-                   break;
+//                   System.out.println("Enter the Amount of Money to Deposit");
+//                   System.out.print(">> ");
+//                   double amountToDeposit = scanner.nextDouble();
+//                   operation.deposit(amountToDeposit);
+//
+//                   break;
+                    System.out.println("Enter the Amount of Money to Deposit");
+                    double amountToDeposit = readAmount(scanner);
+                    if (!Double.isNaN(amountToDeposit)){
+                        operation.deposit(amountToDeposit);
+                    }
+                    break;
                 
                 // Case 3 : Withdraw
                 case 3:
-                   System.out.println("Enter the Amount of Money to Withdraw");
-                   System.out.print(">> ");
-                   double amountToWithdraw = scanner.nextDouble();
-                   operation.withdraw(amountToWithdraw);
+//                   System.out.println("Enter the Amount of Money to Withdraw");
+//                   System.out.print(">> ");
+//                   double amountToWithdraw = scanner.nextDouble();
+//                   operation.withdraw(amountToWithdraw);
+//
+//                   break;
+                    System.out.println("Enter the Amount of Money to Withdraw");
+                    double amountToWithdraw = readAmount(scanner);
+                    if (!Double.isNaN(amountToWithdraw)){
+                        operation.withdraw(amountToWithdraw);
+                    }
+                    break;
 
-                   break;
 
                 // Case 4: Switch Currency to KHR 
                 case 4:
@@ -118,4 +132,37 @@ public class Main{
         scanner.close();
 
     }
+
+    public static int readMenuOption(Scanner scanner){
+        if (!scanner.hasNextLine()){
+            return 8;
+        }
+        String text = scanner.nextLine().trim();
+        try {
+            return Integer.parseInt(text);
+        } catch (NumberFormatException e){
+            return -1;
+        }
+    }
+
+    // Returns NaN (after printing a message) if the input is not a valid number.
+    public static double readAmount(Scanner scanner){
+        System.out.print(">> ");
+        if (!scanner.hasNextLine()){
+            return Double.NaN;
+        }
+        String text = scanner.nextLine().trim();
+        try {
+            double amount = Double.parseDouble(text);
+            if (Double.isNaN(amount)){
+                throw new NumberFormatException("NaN is not an amount");
+            }
+            return amount;
+        } catch (NumberFormatException e){
+            System.out.println(Styling.YELLOW + "\nInvalid amount. Please enter numbers only (example: 25.50)\n" + Styling.RESET);
+            return Double.NaN;
+        }
+    }
 }
+
+
