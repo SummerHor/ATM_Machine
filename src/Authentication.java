@@ -52,7 +52,7 @@ public class Authentication{
             for (int index = 0; index < userIDArr.length; index ++){
                 if (inputID.equals(userIDArr[index])){
                     // get User's Salt
-                    String userSalt = CsvHandler.getEntry("./db/user_info.csv", "userSalt", userIDArr[index]);
+                    String userSalt = CsvHandler.getEntry("../db/user_info.csv", "userSalt", userIDArr[index]);
                     // inputPassword is going to our hashingProcess() (set algorithm = "SHA-512")
                     String inputPasswordHash = hashingProcess(inputPassword, userSalt, "SHA-512");
                     if (inputPasswordHash.equals(userPasswordArr[index])){

@@ -13,8 +13,8 @@ public class Main{
         Scanner scanner = new Scanner(System.in);
         
         // Read userID and userPassword column in user_info.csv and store them into array
-        String userIDArr[] = CsvHandler.readColumn("./db/user_info.csv", "userID");
-        String userPasswordArr[] = CsvHandler.readColumn("./db/user_info.csv", "userPassword");
+        String userIDArr[] = CsvHandler.readColumn("../db/user_info.csv", "userID");
+        String userPasswordArr[] = CsvHandler.readColumn("../db/user_info.csv", "userPassword");
 
         // userID is used to access any information of that user. (userID act as the primary key in user_info.csv and foreign key for other 2 files)
         String userID = Authentication.login(userIDArr, userPasswordArr);
@@ -29,7 +29,7 @@ public class Main{
         if (successfulLogin){
 
             // Read balance Entry from userBalance column in balance_info.csv and store them into array
-            double balance = CsvHandler.getDoubleEntry("./db/balance_info.csv", "userBalance", userID); 
+            double balance = CsvHandler.getDoubleEntry("../db/balance_info.csv", "userBalance", userID); 
             // set the user balance and userID to ATM operation
             operation.setBalance(balance);
             operation.setUserID(userID);

@@ -50,7 +50,7 @@ public class ATMoperation {
         double amountInKHR = toBaseKHR(amount);
         balance += amountInKHR;
 
-        CsvHandler.saveBalanceToCSV("./db/balance_info.csv", "userBalance", userID, balance);
+        CsvHandler.saveBalanceToCSV("../db/balance_info.csv", "userBalance", userID, balance);
 
         saveLastTransaction(userID, "DEPOSIT", amount, previous);
         // Just Remind the Balance to the user
@@ -70,7 +70,7 @@ public class ATMoperation {
             balance -= amountInKHR;
 
 
-            CsvHandler.saveBalanceToCSV("./db/balance_info.csv", "userBalance", userID, balance);
+            CsvHandler.saveBalanceToCSV("../db/balance_info.csv", "userBalance", userID, balance);
 
             saveLastTransaction(userID, "WITHDRAW", amount, previous);
              // Just Remind the Balance to the user
@@ -130,7 +130,7 @@ public class ATMoperation {
     // it remembers the most recent transaction deposit and withdraw
 
     private void saveLastTransaction(String userID, String type, double amount, double previousBalance) {
-        String csvPath = "./db/transaction.csv";
+        String csvPath = "../db/transaction.csv";
 
         try {
             // 1. Generate the ID from the CSV file so it never resets on program restart
@@ -166,7 +166,7 @@ public class ATMoperation {
 
     //print receipt for recent transaction
     public void printReceipt(String userID) throws IOException{
-        String accName = CsvHandler.getEntry("./db/user_info.csv", "userName", userID);
+        String accName = CsvHandler.getEntry("../db/user_info.csv", "userName", userID);
         String accID=userID;
         String maskedAccount="****" + accID.substring(accID.length()-4);
 
@@ -209,7 +209,7 @@ public class ATMoperation {
     // view all transactions history of active user (query by userID)
     public void viewTransactionHistory(String userID) {
         try {
-            String[][] history = CsvHandler.getTransactionsByUserID("./db/transaction.csv", userID);
+            String[][] history = CsvHandler.getTransactionsByUserID("../db/transaction.csv", userID);
 
             if (history.length == 0) {
                 System.out.println(Styling.YELLOW+"\n\nNo transactions found for User ID: " + userID + "\n\n"+Styling.RESET);
