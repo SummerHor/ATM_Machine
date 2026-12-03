@@ -141,7 +141,7 @@ public class CsvHandler {
         return Double.parseDouble(value.trim());
     }
 
-
+    // Update the Balance of user when they deposit or withdraw money successfully (query by userID)
     public static void saveBalanceToCSV(
             String filepath,
             String columnName,
