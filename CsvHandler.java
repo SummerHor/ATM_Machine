@@ -296,7 +296,7 @@ public class CsvHandler {
     }
 
 
-    // get the a specfic user's transaction, qurey by its userID and store them in 2D array
+    // get the a specfic user's transaction, querying by its userID and store them in 2D array
     public static String[][] getTransactionsByUserID(String filepath, String userID) throws IOException {
         Path path = Paths.get(filepath);
         if (!Files.exists(path)) {

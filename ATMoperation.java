@@ -212,11 +212,11 @@ public class ATMoperation {
             String[][] history = CsvHandler.getTransactionsByUserID("./db/transaction.csv", userID);
 
             if (history.length == 0) {
-                System.out.println("No transactions found for User ID: " + userID);
+                System.out.println(Styling.YELLOW+"\n\nNo transactions found for User ID: " + userID + "\n\n"+Styling.RESET);
                 return;
             }
 
-            System.out.println("==========================================================================================");
+            System.out.println("\n==========================================================================================");
             System.out.printf("%-10s %-10s %-14s %-14s %-14s %-12s %-10s%n",
                     "TxID", "Type", "Prev Bal", "Amount", "New Bal", "Date", "Time");
             System.out.println("==========================================================================================");
@@ -234,7 +234,7 @@ public class ATMoperation {
                         row[8]
                 );
             }
-            System.out.println("==========================================================================================");
+            System.out.println("==========================================================================================\n");
         } catch (IOException e) {
             System.err.println("Error reading transaction history: " + e.getMessage());
         }
