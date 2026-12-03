@@ -12,9 +12,25 @@ import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 
 public class CsvHandler {
+
+
+    private static Path resolvePath(String filePath) {
+        Path path = Paths.get(filePath);
+        if (Files.exists(path)) {
+            return path;
+        }
+        // If running from project root (IntelliJ default) and path starts with "../", strip "../"
+        if (filePath.startsWith("../")) {
+            Path rootPath = Paths.get(filePath.substring(3));
+            if (Files.exists(rootPath)) {
+                return rootPath;
+            }
+        }
+        return path;
+    }
     // load the data of a specific column in csv file into Array
     public static String[] readColumn(String filePath, String columnName) throws IOException {
-        Path path = Paths.get(filePath);
+        Path path = resolvePath(filePath);
         int targetIndex = -1;
         int rowCount = 0;
 
@@ -69,7 +85,7 @@ public class CsvHandler {
      * Returns null if the userID is not found.
      */
     public static String getEntry(String filePath, String columnName, String userID) throws IOException {
-        Path path = Paths.get(filePath);
+        Path path = resolvePath(filePath);
 
         try (BufferedReader reader = Files.newBufferedReader(path, StandardCharsets.UTF_8)) {
             String headerLine = reader.readLine();
@@ -132,7 +148,7 @@ public class CsvHandler {
             String userID,
             double newBalance) throws IOException {
 
-        Path path = Paths.get(filepath);
+        Path path = resolvePath(filepath);
         if (!Files.exists(path)) {
             throw new IOException("File not found: " + filepath);
         }
@@ -217,7 +233,8 @@ public class CsvHandler {
 
     // Generate Next transaction ID (Look through the csv file `transaction.csv`, then count the number of rows. The next transaction ID is number of rows + 1)
     public static String generateNextTransactionID(String filepath) throws IOException {
-        Path path = Paths.get(filepath);
+        Path path = resolvePath(filepath);
+
         int dataRows = 0;
 
         if (Files.exists(path)) {
@@ -247,7 +264,7 @@ public class CsvHandler {
             double newBalance,
             String currencySymbol) throws IOException {
 
-        Path path = Paths.get(filepath);
+        Path path = resolvePath(filepath);
         if (path.getParent() != null) {
             Files.createDirectories(path.getParent());
         }
@@ -298,7 +315,7 @@ public class CsvHandler {
 
     // get the a specfic user's transaction, querying by its userID and store them in 2D array
     public static String[][] getTransactionsByUserID(String filepath, String userID) throws IOException {
-        Path path = Paths.get(filepath);
+        Path path = resolvePath(filepath);
         if (!Files.exists(path)) {
             return new String[0][0];
         }
