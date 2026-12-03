@@ -57,8 +57,13 @@ gradle-app.setting
 # =========================
 # IntelliJ IDEA
 # =========================
-.idea/
-*.iml
+
+# Ignore personal IntelliJ files, but keep shared project & run settings
+.idea/*
+!.idea/modules.xml
+!.idea/misc.xml
+!.idea/runConfigurations/
+
 *.ipr
 *.iws
 out/
